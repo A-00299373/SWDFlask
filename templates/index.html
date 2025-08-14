@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ISS Tracker</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e9f1f7;
+            text-align: center;
+            padding: 20px;
+            color: #333;
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #1e3d59;
+            margin-bottom: 20px;
+        }
+
+        .data-box {
+            background-color: #ffffff;
+            display: inline-block;
+            text-align: left;
+            padding: 20px 30px;
+            margin-top: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .data-box p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .flag {
+            width: 100px;
+            height: auto;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .flag-caption {
+            font-size: 16px;
+            font-style: italic;
+            margin-top: 10px;
+            color: #444;
+        }
+
+        .iss-image {
+            margin-top: 30px;
+            width: 55%;
+            max-width: 700px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🌍 International Space Station Tracker</h1>
+
+    <div class="data-box">
+        <p><strong>🧭 Distance from You:</strong> {{ distance }} km</p>
+        <p><strong>🌡 Temperature Below:</strong> {{ temp_c }} °C</p>
+        <p><strong>🌤 Weather Description:</strong> {{ desc }}</p>
+        <p><strong>🏳️ Current Country:</strong> {{ CountryName }}</p>
+        {% if capital %}
+            <p><strong>🏙️ Capital:</strong> {{ capital }}</p>
+            <p><strong>🌍 Land Area:</strong> {{ area }} km²</p>
+        {% endif %}
+        {# This block displays the country flag if available, or a message if the ISS is over water #}
+        {% if flag %}
+            <div class="flag-caption">Flag of the country currently below the ISS:</div>
+            <img class="flag" src="{{ flag }}" alt="Country Flag">
+        {% else %}
+            <div class="flag-caption"><em>No flag to display — the ISS is currently over water.</em></div>
+        {% endif %}
+        <p><strong>📍 Latitude:</strong> {{ lat }}</p>
+        <p><strong>📍 Longitude:</strong> {{ lon }}</p>
+    </div>
+
+    <img class="iss-image" src="https://images-assets.nasa.gov/image/iss056e201248/iss056e201248~large.jpg" alt="ISS from NASA">
+
+</body>
+</html>
